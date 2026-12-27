@@ -1,0 +1,680 @@
+﻿OBRÓBKI – UWAGI, REGUŁY I PROMPTY DO PROGRAMU
+Zestawienie ustaleń z rozmowy do wersji 1.7
+Data: 27.12.2026
+
+CEL PLIKU
+Zachować wszystkie merytoryczne uwagi i poprawki użytkownika, aby można
+było wykorzystać je przy dalszym programowaniu, w innym środowisku
+programistycznym lub przy przygotowaniu lokalnego modelu AI.
+
+Część I zawiera wypowiedzi użytkownika w kolejności rozmowy (zachowano
+oryginalne brzmienie i literówki, poza pominięciem otoczki załączników).
+Część II porządkuje te wymagania w jedną specyfikację.
+Część III to gotowe, opracowane na ich podstawie prompty, a nie dosłowne
+cytaty użytkownika.
+Część IV to praktyczne testy i roboczy katalog z wersji 1.7.
+Puste wiadomości, powtórne przesłania plików i dane binarne zdjęć nie są
+tu odtwarzane; załączniki opisano tam, gdzie stanowią ważną uwagę.
+
+======================================================================
+I. ORYGINALNE UWAGI I POLECENIA UŻYTKOWNIKA – CHRONOLOGICZNIE
+======================================================================
+
+01. Cel projektu i materiały do nauki
+
+„Masz tu odręczne zamówienia. Zrób z tego osobne ładne zamówienia. Masz też wzór zamówienia obróbek - jak mają wyglądać. Chcę aby były z tego przygotowane matieriały do nauki rozpoznawania przez lokalną AI qwen 4B. Napiszemy też program który będzie z pomocą AI generować takie zamówienia ok ?”
+
+„Jak masz jakieś wątpliwości to pytaj ?”
+
+Potwierdzenia użytkownika dotyczące konkretnych zamówień:
+- Oba zamówienia z Bydgoszczy: RAL 7015 MAT, strona zewnętrzna
+  zgodnie z przesłanym wzorem – „Tak, zgodnie ze wzorem”.
+- Zamówienie Szoka, pozycja 2, kątownik 30 × 40, 16 szt.:
+  „Tak, ALU 1,5 mm”.
+- Zamówienie 4, B3: szerokość 78 mm, podgięcia 15 i 20 mm,
+  długość 2050 mm; brakujące ilość i materiał:
+  „Tak, do ręcznego uzupełnienia”.
+- Zamówienie z 18 grudnia:
+  „Tak, RAL 7016 MAT”.
+
+Uwaga: te potwierdzenia dotyczą konkretnych zamówień, a nie ogólnych
+wartości domyślnych wszystkich przyszłych zamówień.
+
+02. Nauka i testy lokalnego modelu
+
+„jak uruchomić naukę ?”
+
+„To są wyniki rozpoznawania przez wersję 1. Przesyłam zamówienie.”
+
+„masz wyniki.”
+
+„powiedz gdzie dokładnie mam wpisać”
+
+„ok. juz zapuściłem”
+
+„masz wyniki”
+
+„masz wyniki i pliki”
+
+„Ok, uruchomiłem. A kiedy zaczniemy trenować lokalny model AI ?”
+
+„masz zrzut”
+
+„32 GB”
+
+„przygotuj trening na razie na tych paru zamówieniach co dzisiaj wysłałem.”
+
+„masz kolejny wynik.”
+
+„taki mam komunikat.”
+
+„cos pisze ze za mało ramu. ale faktycznie mam w komputerze.”
+
+„W załączniu raport.”
+
+„wyniki z TRENING_PELNY”
+
+„zobacz czy ok. Po uruchomieniu ewluacja mam coś takiego.”
+
+„raport”
+
+„masz wszystkie wyniki w zipie.”
+
+Kontekst załączników: komputer Windows 11, Intel Core i7-11850H,
+32 GB RAM, NVIDIA RTX A2000 Laptop GPU z 4 GB pamięci VRAM.
+Użytkownik testował trening i ewaluację modelu lokalnego.
+W pierwszej wersji rozpoznawania pojawił się błąd JSONDecodeError.
+W instalacji treningu pojawił się komunikat o braku Python 3.12.
+
+03. Zmiana koncepcji – klasyczny algorytm i zamknięta baza
+
+„A czy klasyczny pgogram nie może mieć w bazie 16 kształtów obróbek bo tylko takie występują. I algorytm dopasowuje kształty z zamówienia do tych w bazie. Jednocześnie gdy ma wątpliwości daje je do zatwierdzenia użytkownikowi. Np potwierdź kształt 1 lub 2 lub 3. Ja wybieram i idziemy dalej. Następnie masz 5 rodzajów blach. Nic więcej. Jak wątpliwości to program pyta. W tych zamówieniach jest naprawdę mała liczba zmiennych.”
+
+„Tak i żeby linie oddzielające kolejne pozycje nie były traktowane jako obróbki do zamówienia.”
+
+„To napisz proszę taki program. Na podstawie przesłanych przykładowych zamówień. Żeby robił zamówienia w ładnych pdf ach.”
+
+Potwierdzenia użytkownika dotyczące roboczego katalogu kształtów:
+„dodaj płaskownik z jednym podgięciem.”
+„Tak, na razie wystarczy” – w odpowiedzi na propozycję uzupełnienia
+katalogu o zetownik oraz kątowniki i ceowniki z pojedynczym podgięciem.
+
+04. Dokładna lista blach
+
+„blacha ALU 1,0mm ; blacha ALU 1,5mm, Blacha ALU 2,0mm. Blacha ocynk 0,7mm, blacha ocynk 1,0mm, blacha powlekana 0,5mm kolor ral, blacha powlekana 0,7mm kolor ral.”
+
+05. Odróżnianie separatorów od płaskowników
+
+„Program ma wątpliwości czy to płaskownik czy podział to też niech pyta. I ja zaznaczam nie to podział między obróbkami.”
+
+„ale niech program samemu potrafi rozróżnić że jak jest linia na więcej niż 60% szerokości kartki to jest to oddzielenie a nie obróbka.”
+
+„Czyli program najpierw wyszukuje obróbki - kształty i dopasowuje je do tych co ma w bazie. Następnie linie oddzialające kolejne pozycje. Następnie materiał, długości, przekroje, ilości. I generuje ładnego pdf-a.”
+
+06. Oczyszczanie i geometria
+
+„Poprawiaj program. Najpierw niech program usunie cienie, lekkie zamazania i poprawi kontrast ręcznego zamówienia. Następnie niech program. Rozpozna podziały strony - długie linie bez opisów, bez tekstu w pobliżu. Następnie niech program rozpozna kształty poprzez dopasowanie do tego co ma w bazie - również przez obrót i lustro. Do zatwierdzenie niech będzie kształt obróbki lub inne do wyboru - np. opis - tekst.”
+
+07. Rozpoznawanie stopni
+
+„Pamiętaj stopnie to małe kółko za ostatnią cyfrą na wysokość mniejsza niż 60% wysokości cyfry.”
+
+08. Najmniejszy dopuszczalny rozmiar obróbki
+
+„Poprawiaj. Kolejna reguła - obróbka - czy to kątownik czy płaskownik ma dlugość minimum 10mm. Teraz program traktuje nawet małe gówienka jako obróbki.”
+
+09. Fałszywe separatory i filtracja zakłóceń
+
+„Poza tym. Nawynajdywał dużo liniii podziałowych”
+
+„ZUpełnie do dupy.”
+
+„Jest jedna lnia.”
+
+„Wczytane zdjęcie powinno mieć usunięty szum.”
+
+„Wgniecenia kartki, jakies szare pola”
+
+„Trzeba to odfiltrować.”
+
+„Najpierw napisz algorytm do odfiltrowania tego zamówienia.”
+
+„Oczywiście pod program.”
+
+Kontekst: na zdjęciu zamówienia nr 7 (ZM07) był jeden długi separator,
+a program wskazał sześć linii podziału, myląc m.in. cienie i zagięcia
+papieru z właściwymi liniami.
+
+10. Rozpoznawanie ograniczonej liczby słów i obiektów
+
+„Napisz parę reguł, żeby program nie odnajdował 6 linii gdy jest tylko jedna. Żeby liter z zamówienia nie traktował jako obróbek. Odfiltrowywał po wielkości. Tekst rozpoznawał na zasadzie porównania z innymi zamówieniami. Może żeby wyszukiwał pole tekstowe. A później pola tekstowe analizował porównując co jest "Długość" "Ilość" "sztuk" "kolor". Ma do rozpoznania ze 20 słów kluczy. Nie więcej.”
+
+„I pamiętaj o wielkościach. Żeby coś było obróbką to musi być gruba linia. O długości co najmniej 1 cm.”
+
+11. Oddzielne warstwy obrazu
+
+„Może niech program wyrzuci tekst - opisy na osobną warstwę.”
+
+„Tak samo niech wyrzuci wszystkie zagięcia papieru, jakieś szumy też na inną warstwę - tzw. szumy.”
+
+„Linie podziału też na osobnej warstwie.”
+
+12. Samodzielna analiza klasyczna, później niezależna weryfikacja AI
+
+„Dobra, chciałbym żeby program był jednak bardziej samodzielny. Ładnie oczyszcza już zamówienie z szumu. Niech sam rozpoznaje 20 słów kluczy. Niech odnajduje grupy liter i odszukuje z nich słowa. Pamiętaj że układ zamówienia się powtarza. Po lewej jest obróbka z wymiarami po prawej opis składający się z kilku słów kluczy. Długość Ilość, Kolor, Blacha Powlekana 0,7mm. Niech algorytm znajduje te grupy słów - np po wielkości i po tym że są po prawej.  Najbardziej podobne do bazy niech przypasuje.  Niech sam rozpoznaje też kształty obróbek poprzez porównanie do tych co ma w bazie. Program niech zrobi analizę i da wyniki jak poszczególne elementy rozpoznał i do czego z bazy przypisał a nie każe mi zatwierdzać. Ja będę miał podgląd i strzałką przechodzę do następnego elementu w prawo. Po tej analizie przez program niech będzie analiza przez AI Ollma lub qwen. Po tej podwójnej analizie niech będzie możliwość weryfikacji niezgodności.”
+
+13. Nie blokować zapisu PDF
+
+„Nie mogę przejść dalej do pdf-a bo program krzyczy że do zatwierdzenia są jeszcze pozycje 1 i 2. Weź zrób żeby program coś wybrał i umożliwił zapis PDF.”
+
+14. Obsługa lokalnej Ollama
+
+„Ollama nie odpowiada. Trzeba ją uruchomić osobno?”
+
+„Możesz zrobić jakiś przycisk do uruchamiania ?”
+
+15. Orientacja podgięcia, linia przerywana i odnośniki wymiarowe
+
+„Popraw program. W pozycji 2 podgięcie jest z prawej strony. Masz dopasować poprzez obrót o 90stopni lub lustro. Źle dopasowałeś. Popraw to. W pozycji 1 jest linia przerywana na zewnątrz. Niech program rozpoznaje linię przerywaną i rysuje później w zamówieniu na czerwono. Wymiary A i B kątowników z odnośnikami A - 20. B - 25mm.”
+
+„Kreski przerywane wykrywaj że mają długość powyżej 12mm długości też.”
+
+16. Problemy z odpowiedzią modelu
+
+„I coś ollama nie odpowiada.”
+
+„masz tutaj zrzut.”
+
+Na zrzucie były powtarzające się komunikaty o zakończeniu generowania
+przez limit długości i braku kompletnego JSON. Późniejsze logi zawierały
+„treść: 0 znaków” oraz niepuste pole „thinking”.
+
+17. Ograniczenie wielkości zdjęcia i analiza fragmentów
+
+„a może w ogóle zmniejsz rozdzielczość wczytywanego zdjęcia do max 1,2 MB.”
+
+„I wysyłaj do analizy tylko osobne pola tekstowe lub pojedyncze rysunki a nie całą kartkę.”
+
+„Bo teraz ma 4,25 MB.”
+
+„To za dużo. Niech będzie zmienijszone całość do 1,2 MB maksymalnie.”
+
+„I do analizy tylko fragmenty.”
+
+„żeby to szybko szło.”
+
+18. Dalsza diagnostyka modelu i oznaczenia koloru
+
+„sprawdź, bo ollama nie odpowiada.”
+
+„znów mieli mieli”
+
+„i nic nie wynika.”
+
+„Kątownik jest bez zaznaczonej strony koloru.”
+
+Następnie użytkownik przesłał zrzut potwierdzający pomyślne wykonanie:
+  ollama pull qwen3-vl:4b-instruct
+  ollama run qwen3-vl:4b-instruct "Odpowiedz tylko OK"
+Model odpowiedział: OK.
+Był to test tekstowy, nie test poprawnego rozpoznawania zdjęcia.
+
+19. Ostatni zgłoszony błąd – wersja 1.6
+
+„Poprawiaj. Ollama nie odpowiada. Program źle widzi linię przerywaną na kątowniku. Widzi ją wewnątrz a jest na zewnątrz. Do dupy!”
+
+Załącznik pokazuje rzeczywisty szkic z liniami po stronie zewnętrznej,
+ale wygenerowany podgląd z linią czerwoną po stronie wewnętrznej.
+Drugi zrzut pokazuje powtarzające się komunikaty o oczekiwaniu na API.
+W porównaniu wyników występowały sprzeczne wartości z różnych
+fragmentów tekstu.
+
+======================================================================
+II. SCALONA SPECYFIKACJA FUNKCJONALNA PROGRAMU
+======================================================================
+
+Poniższa część stanowi uporządkowanie uwag, a nie ich dosłowne cytaty.
+Późniejsze wymagania mają pierwszeństwo, jeśli zmieniają wcześniejszą
+koncepcję. Szczególnie: program ma samodzielnie wybierać najlepsze
+dopasowanie; użytkownik sprawdza wyniki, nie zatwierdza każdego elementu.
+
+1. CEL I OGÓLNA ARCHITEKTURA
+
+1.1. Aplikacja Windows do automatycznego przetwarzania zdjęć ręcznie
+     zapisanych zamówień na obróbki blacharskie.
+1.2. Lokalne działanie bez uzależnienia od zewnętrznych usług AI.
+     Do analizy dodatkowej wykorzystać Ollama i lokalny wizyjny Qwen 4B.
+1.3. Najpierw zastosować klasyczne przetwarzanie obrazu i dopasowanie
+     do niewielkiej, zamkniętej bazy wzorców.
+1.4. Następnie niezależnie odczytać wycinki przez model AI.
+1.5. Porównać obie metody, wybrać wartości robocze i pokazać rozbieżności.
+1.6. Umożliwić poprawki, zapisać osobne, estetyczne PDF-y zamówień.
+1.7. Zachować przykładowe zdjęcia, prawidłowe rozpoznania i poprawki
+     użytkownika jako materiał do dalszego uczenia/testowania.
+1.8. Preferowane są proste pliki BAT do instalacji i uruchamiania
+     oraz ZIP zawierający kod źródłowy, instrukcję i dane wzorcowe
+     (preferencja z wcześniejszych ustaleń dotyczących programów).
+
+2. WSTĘPNE PRZYGOTOWANIE OBRAZU
+
+2.1. Wczytać zdjęcie/skan, zachować jego czytelność i proporcje.
+2.2. Zmniejszyć rozmiar pliku roboczego całej kartki do maks. 1 200 000 B
+     (1,2 MB w przyjętym zapisie dziesiętnym). Nie nadpisywać oryginału.
+2.3. Usunąć cienie, nierównomierne oświetlenie, szare pola, wgniecenia
+     i ślady zagięć papieru, lekki szum i drobne zamazania.
+2.4. Poprawić kontrast pisma i rysunków. Nie wzmacniać faktury papieru.
+2.5. Nie usuwać przy tym drobnych wymiarów, zapisów kolorów, kropek
+     dziesiętnych, znaków stopnia i istotnych kresek przerywanych.
+2.6. Utrzymać rozdzielczość potrzebną do odczytu cyfr i geometrii.
+     Jeżeli kompresja niszczy istotny fragment, korzystać z oryginalnego
+     lokalnego wycinka przy dodatkowej próbie przetwarzania.
+
+3. WARSTWY I SEGMENTACJA
+
+Rozdzielić elementy na możliwe do obejrzenia warstwy:
+- tekst/opisy i wymiary,
+- kontury obróbek,
+- długie linie oddzielające pozycje,
+- oznaczenia strony koloru (linie przerywane),
+- szumy, cienie i zagięcia kartki.
+
+3.1. Wykryć rzeczywiste podziały kartki przed klasyfikacją poszczególnych
+     pozycji. Nie używać szumu lub długich cieni jako separatorów.
+3.2. Układ jest zwykle powtarzalny: po lewej szkic z wymiarami,
+     po prawej opis materiału, długości, ilości i koloru.
+3.3. Nie traktować grup liter, cyfr, odnośników, przecinków, kropek,
+     symboli stopni itp. jako samodzielnych obróbek.
+
+4. LINIE PODZIAŁOWE
+
+4.1. Linia biegnąca przez ponad 60% rzeczywistej szerokości kartki
+     jest silną przesłanką, że to separator.
+4.2. Separator nie ma charakterystycznych opisów/wymiarów blisko siebie.
+     Długa linia opisana jak obróbka może wymagać sprawdzenia.
+4.3. Łączyć części tej samej odręcznej linii w jeden separator,
+     zamiast znajdować kilka równoległych lub fragmentarycznych linii.
+4.4. W razie niejednoznaczności pokazać kandydat: separator, płaskownik,
+     tekst, zakłócenie. Użytkownik może zmienić automatyczny wybór.
+4.5. Nie wstawiać separatorów do zamówienia PDF jako obróbek.
+4.6. Test ZM07 musi odnaleźć jeden separator, a nie sześć.
+
+5. ROZPOZNAWANIE KSZTAŁTÓW
+
+5.1. Katalog ma około 16 zdefiniowanych typów obróbek.
+     Nie wymyślać dowolnych nowych kształtów.
+5.2. Szkic porównać ze wszystkimi pasującymi wzorcami, uwzględniając
+     obrót o 0°, 90°, 180°, 270° oraz odbicie lustrzane.
+5.3. Zachować orientację oryginalnego szkicu. Rozróżniać podgięcie
+     po lewej, prawej, górze i dole. Nie zastępować prawego podgięcia
+     lewym tylko dlatego, że taki jest wzorzec katalogowy.
+5.4. Kandydat na obróbkę powinien mieć wyraźną, grubą linię i długość
+     co najmniej 10 mm (1 cm). Robocza interpretacja: na kartce, po
+     przeliczeniu pikseli według skali obrazu. Nie jest to minimalna
+     długość zamawianego elementu – ta jest osobnym polem w opisie.
+5.5. Wstępnie wybrać najbardziej podobny kształt. Pokazać dopasowanie
+     i alternatywy, jeśli rozpoznanie jest słabe.
+5.6. Nie wymagać akceptacji każdego wykrytego obiektu przed dalszą
+     analizą. Można go ręcznie przeklasyfikować lub pominąć.
+
+6. WYMIARY, KĄTY I ZNAKI
+
+6.1. Odczytywać cyfry ze szkicu, porównując z przykładami wcześniejszych
+     zamówień i wzorami odręcznych cyfr 0–9.
+6.2. Rozróżnić odcinki główne A, B, C, D i podgięcia od długości całej
+     obróbki wpisanej w prawym polu tekstowym.
+6.3. Wszystkie wymiary w mm, ilość w sztukach, kąty w stopniach.
+6.4. Kątownik/ceownik z oczywistym kątem prostym i bez innego opisu
+     kąta: 90°. Jeżeli oznaczono np. 45° lub 98°, zachować tę wartość.
+6.5. Symbol stopnia: małe kółko za ostatnią cyfrą, którego wysokość
+     jest mniejsza niż 60% wysokości cyfry. Nie mylić go z cyfrą 0
+     ani odrębnym elementem geometrycznym.
+6.6. Nie wyliczać wartości z proporcji kreski na odręcznym szkicu.
+     Wartości odczytywać z zapisanych wymiarów.
+6.7. W PDF narysować czytelne odnośniki wymiarowe z literami A, B itd.,
+     np. A – 20 mm, B – 25 mm.
+
+7. LINIA PRZERYWANA I STRONA KOLORU
+
+7.1. Rozpoznawać odręczne kreski przerywane, które oznaczają stronę
+     lakierowaną/kolorowaną.
+7.2. Wymagać długości powyżej 12 mm. Robocza interpretacja użyta w 1.7:
+     całe oznaczenie przerywane przy ramieniu/wzdłuż konturu ma mieć
+     ponad 12 mm na kartce, a nie każda pojedyncza drobna kreska.
+7.3. Wykrywać ciąg oddzielonych kresek równoległych do rzeczywistego
+     konturu obróbki. Nie brać ich za drugą obróbkę lub podgięcie.
+7.4. Dla kątownika wnętrzem jest przestrzeń pomiędzy jego ramionami.
+     Stroną zewnętrzną jest przeciwna strona ramion.
+7.5. Rozpoznawać faktyczną stronę położenia kresek, również po obrocie
+     i odbiciu lustrzanym. Nie odwracać strony w gotowym rysunku.
+7.6. Na rysunku zamówienia kreślić oznaczenie wyraźną czerwoną linią
+     przerywaną, z odstępem od konturu, po właściwej stronie.
+7.7. Odróżnić oznaczenie jednej strony i dwóch stron. Jeśli brak
+     oznaczenia, nie zgadywać strony na podstawie samego numeru RAL.
+7.8. Silne dowody geometryczne mają pierwszeństwo przed sugestią AI.
+     W przypadku konfliktu pokazać rozbieżność, dać możliwość poprawki.
+7.9. Użytkownik powinien móc szybko wybrać stronę zewnętrzną, wewnętrzną,
+     obie lub brak oznaczenia.
+
+8. BAZA MATERIAŁÓW
+
+Dokładne warianty wskazane przez użytkownika:
+- ALU 1,0 mm,
+- ALU 1,5 mm,
+- ALU 2,0 mm,
+- stal ocynkowana 0,7 mm,
+- stal ocynkowana 1,0 mm,
+- blacha powlekana 0,5 mm, kolor RAL,
+- blacha powlekana 0,7 mm, kolor RAL.
+
+We wcześniejszych zamówieniach występuje także INOX szczotkowany
+(1,0 mm po potwierdzeniu przez użytkownika w konkretnym zamówieniu).
+W katalogu programu 1.7 pozostawiono ten wariant jako dodatkowy.
+Nie należy rozszerzać domyślnie grubości lub specyfikacji INOX na inne
+nieopisane zamówienia. Wstępna uwaga o pięciu rodzajach blach oznaczała
+małą zamkniętą bazę; później użytkownik podał powyższą dokładną listę.
+
+8.1. Odróżniać rodzaj materiału od jego grubości i koloru.
+8.2. Rozpoznawać zapis dziesiętny z przecinkiem, np. 0,7 mm.
+8.3. RAL to czterocyfrowy kod, który należy zachować bez zamiany cyfr.
+8.4. Rozpoznawać wykończenie (np. MAT, struktura) i stronę koloru.
+8.5. Brak danych nie oznacza wartości domyślnej; umożliwić dopisanie.
+
+9. ROZPOZNAWANIE TEKSTU
+
+9.1. Ograniczyć słownik do około 20 najczęstszych słów kluczowych
+     z ręcznych zamówień. Wyszukiwać grupy liter o podobnej wysokości,
+     odległości od siebie i położeniu w opisie.
+9.2. Rozpoznawać całe wyrazy przez porównanie do wzorców ze starych
+     zamówień, zamiast polegać wyłącznie na ogólnym OCR.
+9.3. Wyszukiwać etykiety, np. „Blacha”, „Długość”, „Ilość”, „Kolor”,
+     a następnie przypisane im liczby i jednostki.
+9.4. Trzymać oddzielnie: długość zamawianego elementu, ilość sztuk,
+     grubość, kod RAL, wymiary przekroju i kąt. Nie mieszać tych pól.
+9.5. Materiał i grubość mogą występować w jednej linijce, podobnie
+     jak RAL i wykończenie. Wykorzystywać lokalny układ tekstu.
+
+10. PODWÓJNA ANALIZA – ALGORYTM + AI
+
+10.1. Najpierw samodzielnie wykonać klasyczny odczyt, przypisać
+      szablony i wartości, pokazać rozpoznane fragmenty.
+10.2. Modelowi Qwen wysyłać tylko wybrane wycinki: pojedynczy rysunek
+      obróbki z wymiarami lub pojedyncze pole/wiersz opisu.
+      Nie wysyłać pełnej kartki przy każdym pytaniu.
+10.3. Zmniejszyć rozmiar zdjęć bez niszczenia oznaczeń. Zadania mają
+      działać szybko na sprzęcie użytkownika.
+10.4. Pytanie do AI ma dotyczyć konkretnych pól; np. wiersz „Długość”
+      ma dać tylko długość, a nie wymyśloną ilość, materiał i RAL.
+10.5. Zwracać krótkie, kompletne dane w ustalonym formacie (JSON).
+      Wartości nieczytelne lub nieobecne: null, bez zgadywania.
+10.6. Porównać niezależne wyniki; klasyczne rozpoznanie nie powinno być
+      przepisywane do polecenia AI jako poprawna odpowiedź.
+      Można podać rodzaj oczekiwanego pola, nie jego odczytaną wartość.
+10.7. Pokaż: wynik klasyczny, wynik AI, stan zgodności i wartość do PDF.
+      Użytkownik może wybrać którąkolwiek metodę lub wpisać ręcznie.
+10.8. Różnice liczby pozycji, materiału, wymiaru czy orientacji
+      oznaczać jako wymagające kontroli; nie ukrywać błędów.
+
+11. OLLAMA – ŁATWOŚĆ OBSŁUGI I DIAGNOSTYKA
+
+11.1. Przyciski „Uruchom Ollama” i „Test modelu”; możliwość wyboru
+      modelu lokalnego.
+11.2. Wersja modelu użyta po problemach z odpowiedziami thinking:
+      qwen3-vl:4b-instruct.
+11.3. Nie pozostawiać użytkownika z powtarzającym się „oczekiwanie
+      na odpowiedź” bez informacji o wyniku.
+11.4. Pokazać odczytane dane, nazwę aktualnego wycinka, postęp, czas
+      odpowiedzi, błędy i podsumowanie.
+11.5. Jeżeli model osiąga limit i zwraca pustą treść, nie powtarzać
+      bez końca tych samych wywołań.
+11.6. Jeżeli lokalne AI jest niedostępne, zwrócić dostępne wyniki
+      klasyczne i nie blokować pracy.
+11.7. Zapisywać diagnostykę poszczególnych wycinków, rzeczywiste
+      odpowiedzi i porównania. Zachować możliwość ponowienia analizy.
+11.8. Połączenie lokalne z Ollama i model powinny być testowane osobno:
+      poprawna odpowiedź tekstowa „OK” nie potwierdza trafności OCR.
+
+12. INTERFEJS I EKSPORT
+
+12.1. Po wczytaniu zamówienia program sam przeprowadza analizę.
+12.2. Widoczny podgląd rozpoznanego elementu oraz jego dopasowania
+      do wzorca. Strzałki poprzedni/następny element lub pozycja.
+12.3. Pokazać niezgodności i umożliwić ręczne poprawki, ale nie wymuszać
+      potwierdzenia wszystkich obiektów przed eksportem.
+12.4. Program ma sam wybrać rozsądny wynik roboczy i pozwolić zapisać PDF
+      także wtedy, gdy AI nie działa albo są dane do sprawdzenia.
+12.5. Wyraźnie oznaczyć braki oraz wartości niepotwierdzone. Nie
+      przedstawiać roboczego PDF jako zatwierdzonego do produkcji.
+12.6. Generować schludne, osobne zamówienia według dostarczonego wzoru:
+      numer/nazwa pozycji, przekrój, odnośniki wymiarowe, materiał,
+      grubość, kolor/wykończenie, długość, ilość i strona lakierowania.
+12.7. Utrzymać rzeczywistą orientację geometrii w podglądzie oraz PDF.
+
+======================================================================
+III. GOTOWE PROMPTY – OPRACOWANE Z POWYŻSZYCH UWAG
+======================================================================
+
+PROMPT A – GŁÓWNE POLECENIE DLA PROGRAMISTYCZNEJ AI
+
+Napisz lokalną aplikację Windows do odczytu ręcznie zapisanych zamówień
+obróbek blacharskich i generowania estetycznych PDF-ów według wzoru.
+Korzystaj przede wszystkim z algorytmu klasycznego, a lokalny Qwen
+w Ollama ma być niezależną drugą metodą odczytu. Program ma działać
+na CPU i komputerze z 32 GB RAM oraz kartą RTX A2000 4 GB VRAM.
+
+Zaimplementuj następujący przepływ:
+1. Zachowaj oryginał zdjęcia i skompresuj roboczą kopię do maks. 1,2 MB.
+2. Usuń cienie, fakturę i zagniecenia papieru, popraw kontrast,
+   zachowując pismo, rysunki, linie przerywane i znaki stopnia.
+3. Rozdziel warstwy: tekst, szkice, separatory, kreski koloru, szumy.
+4. Wykryj prawdziwe separatory. Linia na ponad 60% szerokości kartki,
+   pozbawiona opisów, jest kandydatem na separator, nie płaskownik.
+5. Wydziel pozycje. Po lewej rozpoznaj grube linie obróbek o długości
+   co najmniej 10 mm. Nie traktuj cyfr, liter i drobin jak obróbek.
+6. Dopasuj do zamkniętego katalogu około 16 kształtów, sprawdzając
+   obroty o wielokrotności 90° i odbicia lustrzane. Zachowaj faktyczną
+   orientację, zwłaszcza prawe/lewe podgięcie.
+7. Wyodrębnij cyfry, kąty i wymiary. Małe kółko po cyfrze, niższe
+   niż 60% jej wysokości, traktuj jako kandydat na znak stopnia.
+8. Wykryj ciągi kresek przerywanych dłuższe niż 12 mm na kartce.
+   Sprawdź ich położenie względem konturu i narysuj je na czerwono
+   po tej samej rzeczywistej stronie w PDF.
+9. Po prawej znajdź pola tekstowe, grupy liter i ograniczony słownik
+   słów kluczowych. Odczytaj zapis materiału, grubość, RAL, wykończenie,
+   długość i ilość. Pól nie mieszaj. Wykorzystaj zamkniętą bazę blach.
+10. Sam przypisz najbardziej podobne wzorce. Udostępnij podgląd,
+    strzałki między pozycjami i możliwość zmiany klasyfikacji.
+11. Uruchom niezależny odczyt AI. Nie wysyłaj kartki wielokrotnie:
+    tylko pojedyncze rysunki lub poszczególne pola tekstowe.
+    Oczekuj krótkiego JSON z określonymi polami i null dla braków.
+12. Porównaj obie metody, pokaż rozbieżności i wartości do PDF.
+    Nie pozwalaj, aby AI automatycznie odwróciła stronę koloru mimo
+    wyraźnego dowodu geometrycznego na szkicu.
+13. Dodaj przyciski uruchomienia/testu Ollama, postęp, wyniki i czasy
+    każdego wycinka oraz zapis pełnej diagnostyki.
+14. Eksportuj PDF bez konieczności zatwierdzania każdego elementu.
+    Jeśli dane są niepewne, oznacz zamówienie jako robocze,
+    umożliwiając ręczną korektę. AI nie może blokować zapisu.
+15. Zachowaj kod źródłowy, bazę wzorców, przykłady, dokumentację,
+    testy i proste pliki BAT.
+
+Testuj na wszystkich dostępnych zamówieniach, szczególnie ZM07:
+tylko jeden separator; góra – kątownik 20 × 25, którego kolor jest
+na zewnątrz; dół – płaskownik 300 z prawym podgięciem 15. Nie koduj
+tych wartości na stałe jako reguły wszystkich zamówień.
+
+PROMPT B – LOKALNY QWEN: ODCZYT POJEDYNCZEGO SZKICU
+
+Odczytaj wyłącznie TEN JEDEN szkic obróbki. Wybierz typ z podanego
+katalogu. Zachowaj orientację konturu. Obrót może wynosić 0/90/180/270°;
+dodatkowo możliwe odbicie lustrzane. Rozróżniaj lewe, prawe, górne
+i dolne podgięcie. Wymiary przepisz z odręcznych liczb, nie z proporcji
+rysunku. Znak stopnia to małe kółko za cyfrą. Odczytaj jawnie zapisany
+kąt; przy jednoznacznym kącie prostym użyj 90°. Jeśli nie wiadomo, null.
+
+Stronę lakierowania ustal tylko na podstawie widocznych linii
+przerywanych lub jednoznacznego opisu. W kątowniku przestrzeń między
+ramionami jest wewnętrzna, przeciwna strona jest zewnętrzna.
+Nie odwracaj strony pod wpływem orientacji wzorca.
+Jeżeli nie ma dowodu, zwróć null.
+
+Zwróć wyłącznie kompletny JSON:
+{"pozycje":[{"ksztalt":null,"orientacja":null,"wymiary_mm":{},"kat_deg":null,"strona":null}]}
+
+Użyj nazw kształtów z przekazanej bazy. Pole orientacja oznacza
+kod katalogowy (np. "0L" = lustro w osi lewo-prawo przed obrotem).
+Do wymiary_mm wstaw tylko rzeczywiste oznaczone odcinki, np.
+"A", "B", "C", "D", "podgiecie_prawe". Nie zgaduj.
+Nie wypisuj komentarzy, rozumowania ani tekstu poza JSON.
+
+PROMPT C – POLE MATERIAŁ I GRUBOŚĆ
+
+Przeczytaj wyłącznie materiał i grubość z tego jednego fragmentu
+opisu. Możliwe: ALU, stal ocynkowana, blacha powlekana,
+INOX szczotkowany. 0,7 mm zapisz jako 0.7. Nie zgaduj brakującej
+grubości i nie odczytuj tu długości ani ilości sztuk.
+Nieczytelne lub niewystępujące dane = null.
+Zwróć tylko kompletny JSON:
+{"pozycje":[{"material":null,"grubosc_mm":null}]}
+
+PROMPT D – POLE DŁUGOŚĆ
+
+Odczytaj tylko liczbę milimetrów przypisaną do etykiety „Długość”.
+Nie myl długości całej sztuki z innymi numerami i wymiarami przekroju.
+Nie szacuj i nie zastępuj nieczytelnych cyfr. Jeżeli brak danych: null.
+Zwróć wyłącznie:
+{"pozycje":[{"dlugosc_mm":null}]}
+
+PROMPT E – POLE ILOŚĆ
+
+Odczytaj wyłącznie liczbę sztuk przy etykiecie „Ilość” lub „sztuk”.
+Zwróć liczbę całkowitą; brak lub nieczytelna wartość = null.
+Nie wstawiaj cyfr z długości i RAL.
+Zwróć tylko:
+{"pozycje":[{"ilosc":null}]}
+
+PROMPT F – POLE KOLOR I WYKOŃCZENIE
+
+Odczytaj tylko kod RAL (cztery cyfry) oraz wykończenie, np. MAT lub
+STRUKTURA. Kod RAL zwróć jako tekst. Nie domyślaj się stron koloru,
+materiału ani grubości na podstawie kodu. Jeśli nieczytelne: null.
+Zwróć wyłącznie:
+{"pozycje":[{"ral":null,"wykonczenie":null}]}
+
+PROMPT G – WERYFIKACJA STRONY KOLORU
+
+Przeanalizuj tylko lokalny wycinek rzeczywistego szkicu.
+Rozróżnij ciągły kontur od oddzielnych kresek przerywanych.
+Sprawdź, po której stronie konturu znajduje się ten ciąg.
+Przy kątowniku przestrzeń utworzona między ramionami to wnętrze.
+Kreski po przeciwnej stronie ramion oznaczają stronę zewnętrzną.
+W żadnym wypadku nie odwracaj strony tylko dlatego, że szkic jest
+obrócony lub odbity. Jeśli kontur i oznaczenie są niejednoznaczne,
+zwróć null; człowiek sprawdzi rozbieżność.
+Zwróć wyłącznie JSON:
+{"pozycje":[{"strona":null}]}
+Dopuszczalne wartości: "zewnetrzna", "wewnetrzna", "obustronna", null.
+
+PROMPT H – DLA PROGRAMISTYCZNEJ AI: PORÓWNANIE WYNIKÓW I PDF
+
+Porównaj wartości odczytane przez klasyczny algorytm oraz lokalny AI
+dla każdej pozycji i pola. Pokaż wartości oddzielnie, oznacz zgodne,
+sprzeczne i brakujące. Nie wolno nadpisywać wiarygodnej geometrii
+(orientacja, lokalizacja kresek) samą sugestią lokalnego modelu.
+W przypadku braku pewności zapisz wartość roboczą lub pozostaw puste
+pole i oznacz do kontroli, ale nie blokuj PDF. Umożliw użytkownikowi
+zmianę pojedynczej wartości. Wygeneruj PDF według wzoru zamówienia.
+
+======================================================================
+IV. ROBOCZE BAZY I TESTY PROGRAMU (STAN WERSJI 1.7)
+======================================================================
+
+A. KATALOG 16 KSZTAŁTÓW – nazwy techniczne z programu 1.7
+To roboczy zestaw wdrożony w programie, nie zamknięta lista podana
+dosłownie przez użytkownika. Zawiera zaakceptowaną propozycję
+rozszerzeń. Nie należy traktować przykładowych wymiarów jako domyślnych.
+
+01 L_dol           – kątownik, narożnik u dołu
+02 L_gora          – kątownik, narożnik u góry
+03 L_gora_lewo     – kątownik, ramię w lewo
+04 L_ostry         – kątownik ostry
+05 L_podgiecia     – kątownik, dwa podgięcia
+06 C               – ceownik
+07 C_podgiecia     – ceownik, dwa podgięcia
+08 plaski          – płaskownik
+09 plaski_1podgiecie – płaskownik, jedno podgięcie
+10 plaski_2podgiecia – płaskownik, dwa podgięcia
+11 trapez_L        – obróbka trapezowa L
+12 Z               – zetownik
+13 L_podgiecie_A   – kątownik, podgięcie A
+14 L_podgiecie_B   – kątownik, podgięcie B
+15 C_podgiecie_A   – ceownik, podgięcie lewe
+16 C_podgiecie_C   – ceownik, podgięcie prawe
+
+B. 20 SŁÓW KLUCZOWYCH – słownik roboczy programu 1.7
+
+blacha, powlekana, ocynk, alu, inox, szczotka, kolor, ral, mat,
+struktura, długość, ilość, sztuk, mm, kątownik, ceownik, płaskownik,
+zamówienie, jednostronny, dwustronny.
+
+Użytkownik wskazał wymaganie około 20 słów i podał przykłady, a pełna
+lista jest implementacją roboczą. W razie potrzeby bazę można poprawić
+na podstawie rzeczywistych zdjęć.
+
+C. OCZEKIWANA ODPOWIEDŹ TESTOWA DLA ZAMÓWIENIA ZM07
+
+Pozycja 1:
+- kątownik, pion A = 20 mm, poziom B = 25 mm,
+- kąt prosty,
+- materiał: blacha powlekana 0,7 mm,
+- RAL 7016 MAT,
+- długość 2500 mm, ilość 8 sztuk,
+- oznaczenie koloru na zewnątrz obu ramion.
+
+Pozycja 2:
+- płaskownik z jednym podgięciem po PRAWEJ stronie,
+- B = 300 mm, podgięcie prawe = 15 mm,
+- materiał: blacha powlekana 0,7 mm,
+- RAL 7016 MAT,
+- długość 2700 mm, ilość 4 sztuki,
+- strona koloru nieoznaczona na szkicu (nie zgadywać).
+
+Separatorów: dokładnie jeden.
+Obróbek: dokładnie dwie.
+Nie liczyć cieni, wgnieceń, napisów ani małych oznaczeń za obróbki.
+
+D. TESTY, KTÓRE NALEŻY POWTARZAĆ PO KAŻDEJ ZMIANIE
+
+[ ] ZM07: poprawna liczba separatorów i obróbek.
+[ ] Odrzucenie drobnych znaków i szumów jako kształtów.
+[ ] Zachowanie cienkich kresek i oznaczeń po oczyszczeniu.
+[ ] Wymiary i ilości odczytane z właściwych miejsc.
+[ ] Rozróżnienie znaku stopnia od cyfry 0.
+[ ] Poprawne podgięcie lewe/prawe po obrocie i odbiciu.
+[ ] Rozpoznanie zewnętrznej i wewnętrznej strony koloru niezależnie
+    od orientacji rysunku.
+[ ] Brak czerwonej linii przy nieoznaczonej stronie.
+[ ] Oddzielny odczyt pól tekstu przez AI.
+[ ] Roboczy plik zdjęcia ≤ 1,2 MB.
+[ ] AI otrzymuje tylko wycinki (nie całą kartkę).
+[ ] Widoczny rzeczywisty wynik AI i diagnostyka.
+[ ] Błąd AI nie blokuje zapisu PDF.
+[ ] Czytelne, poprawnie zwymiarowane przekroje w PDF.
+[ ] Możliwość poprawki bez zatwierdzania każdego elementu.
+
+E. OGRANICZENIA I STAN NA KONIEC PRACY NAD WERSJĄ 1.7
+
+- W lokalnym teście programu na zapisanym zdjęciu ZM07 wykryto
+  poprawnie jeden separator, dwie obróbki i zewnętrzną stronę koloru.
+- Zgłoszenie użytkownika dotyczące błędnej strony w 1.6 było podstawą
+  poprawki reguły pierwszeństwa fizycznych kresek.
+- Klasyczny OCR nadal potrafił odczytać 2706 zamiast 2700 w pozycji 2.
+  Trzeba to poprawić i sprawdzać rzeczywiste wymiary przed produkcją.
+- Testy transportu i odpowiedzi Ollama w środowisku tworzenia programu
+  były symulacjami. Rzeczywiste odpowiedzi z komputera użytkownika
+  należy zweryfikować na podstawie folderu wyników.
+- Próg 10 mm na kartce, sposób mierzenia całej przerywanej linii
+  > 12 mm i zasada skali są interpretacjami technicznymi wcześniejszych
+  sformułowań użytkownika; w razie potrzeby doprecyzować je na nowych
+  przykładach. Nie usuwać tych wymagań bez zgody użytkownika.
+
+KONIEC ZESTAWIENIA
